@@ -17,6 +17,6 @@ A standalone HTML tool that converts the source JSON data into the formatted Mar
 
 ### Features
 *   **No Install Required:** Runs entirely in the browser using a CDN for styling.
-*   **Automatic Formatting:** Handles the specific indentation arrows (`↳`), directional arrows (`🠊`), and archive superscripts (`[A]`). `new_chain` steps are placed on a new top-level line without the `↳` arrow.
+*   **Automatic Formatting:** Handles the specific indentation arrows (`↳`), directional arrows (`🠊`), and archive superscripts (`[A]`). `new_chain` steps are placed on a new top-level line without the `↳` arrow, below a divider line (`──────`).
 *   **Smart Syntax:** Automatically applies backticks to domains and URLs based on the heuristics defined in the data schema.
 *   **Validation:** Includes basic JSON error checking to prevent broken formatting.

@@ -645,8 +645,8 @@
                 col3 = account.proof_steps.map((step, index) => {
                     let line = "";
                     
-                    // new_chain steps start a new top-level line, so they get no arrow
-                    if (index > 0) line += step.type === "new_chain" ? "<br>" : "<br>↳ ";
+                    // new_chain steps start a new top-level line after a divider line, so they get no arrow
+                    if (index > 0) line += step.type === "new_chain" ? "<br>──────────────────────<br>" : "<br>↳ ";
 
                     const archivePart = step.archive_url ? `<sup> [[A]](${step.archive_url})</sup>` : "";
 

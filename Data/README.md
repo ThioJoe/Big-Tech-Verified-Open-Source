@@ -74,7 +74,7 @@ Each object in the `proof_steps` array represents a line of text in the "Proof o
     *   `url`: (Optional) If the target text needs to be a hyperlink.
 
 **D. `new_chain`**
-*   **Usage:** Starts an additional, separate chain within the same account. Normally only the first step is top level and every step after it is indented with an arrow (`↳`). A `new_chain` step is placed at the top level instead (no `↳`), and the steps after it are indented under it. Use it when an account has more than one independent chain of proof.
+*   **Usage:** Starts an additional, separate chain within the same account. Normally only the first step is top level and every step after it is indented with an arrow (`↳`). A `new_chain` step is placed at the top level instead (no `↳`), below a divider line (`──────`) that separates it from the previous chain, and the steps after it are indented under it. Use it when an account has more than one independent chain of proof.
 *   **Fields:** Same as `Base`.
     *   `text`: The content to display (e.g., "nvidia.com").
     *   `url`: (Optional) Make the text a hyperlink.
