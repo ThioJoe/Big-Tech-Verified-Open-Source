@@ -147,11 +147,12 @@
                                 col3 = account.proof_steps.map((step, index) => {
                                     let line = "";
                                     
-                                    if (index > 0) line += "<br>↳ ";
+                                    // new_chain steps start a new top-level line, so they get no arrow
+                                    if (index > 0) line += step.type === "new_chain" ? "<br>" : "<br>↳ ";
 
                                     const archivePart = step.archive_url ? `<sup> [[A]](${step.archive_url})</sup>` : "";
 
-                                    if (step.type === "Base") {
+                                    if (step.type === "Base" || step.type === "new_chain") {
                                         const label = formatLabel(step.text);
                                         line += step.url ? `[${label}](${step.url})` : label;
                                         line += archivePart;

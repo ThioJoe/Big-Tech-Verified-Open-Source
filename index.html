@@ -212,6 +212,8 @@
         /* --- Timeline --- */
         .timeline { margin-top: 16px; margin-bottom: 8px; border-left: 2px solid var(--border-main); margin-left: 10px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 16px; }
         
+        .chain-divider { border-top: 1px dashed var(--border-main); margin-top: 16px; }
+
         .timeline-item { position: relative; padding-left: 20px; }
         .timeline-icon-bg {
             position: absolute; left: -11px; top: -2px;
@@ -538,11 +540,14 @@
 
             let html = `<div class="timeline">`;
 
-            steps.forEach((step) => {
+            steps.forEach((step, index) => {
+                // A new_chain step closes the current timeline and starts a separate one
+                if (step.type === 'new_chain' && index > 0) html += `</div><div class="chain-divider"></div><div class="timeline">`;
+
                 let icon = 'circle';
                 let labelHTML = '';
 
-                if (step.type === 'Base') { icon = 'flag'; labelHTML = `<span class="hl">Origin</span>`; } 
+                if (step.type === 'Base' || step.type === 'new_chain') { icon = 'flag'; labelHTML = `<span class="hl">Origin</span>`; } 
                 else if (step.type === 'StandaloneHyperlink') { icon = 'external'; labelHTML = `<span class="hl">Reference</span>`; } 
                 else if (step.type === 'LinksTo') {
                     icon = 'link'; labelHTML = `<span class="hl">Links To</span>`;

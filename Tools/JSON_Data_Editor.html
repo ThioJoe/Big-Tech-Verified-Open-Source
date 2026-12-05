@@ -513,8 +513,8 @@
             hasUnsavedChanges = true;
 
             if (field === 'type') {
-                if (value === 'Base' || value === 'StandaloneHyperlink') delete step.prefix_text;
-                if (value === 'Base' || value === 'LinksTo' || value === 'RedirectsTo') {
+                if (value === 'Base' || value === 'StandaloneHyperlink' || value === 'new_chain') delete step.prefix_text;
+                if (value === 'Base' || value === 'LinksTo' || value === 'RedirectsTo' || value === 'new_chain') {
                     if(step.url === undefined) step.url = null;
                 }
                 renderEditor(); 
@@ -545,6 +545,7 @@
                                 <option value="StandaloneHyperlink" ${step.type === 'StandaloneHyperlink' ? 'selected' : ''}>StandaloneHyperlink</option>
                                 <option value="LinksTo" ${step.type === 'LinksTo' ? 'selected' : ''}>LinksTo (🠊)</option>
                                 <option value="RedirectsTo" ${step.type === 'RedirectsTo' ? 'selected' : ''}>RedirectsTo (🠊)</option>
+                                <option value="new_chain" ${step.type === 'new_chain' ? 'selected' : ''}>new_chain (New Top Level)</option>
                             </select>
                         </div>
                         <div class="flex gap-1 opacity-50 group-hover:opacity-100 transition">
@@ -644,11 +645,12 @@
                 col3 = account.proof_steps.map((step, index) => {
                     let line = "";
                     
-                    if (index > 0) line += "<br>↳ ";
+                    // new_chain steps start a new top-level line, so they get no arrow
+                    if (index > 0) line += step.type === "new_chain" ? "<br>" : "<br>↳ ";
 
                     const archivePart = step.archive_url ? `<sup> [[A]](${step.archive_url})</sup>` : "";
 
-                    if (step.type === "Base") {
+                    if (step.type === "Base" || step.type === "new_chain") {
                         const label = formatLabel(step.text);
                         line += step.url ? `[${label}](${step.url})` : label;
                         line += archivePart;
